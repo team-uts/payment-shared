@@ -1,11 +1,13 @@
 package dev.teamuts.shared.autoconfigure;
 
+import dev.teamuts.shared.error.ProblemDetailGenerator;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration;
@@ -20,6 +22,12 @@ import org.springframework.core.io.support.PropertiesLoaderUtils;
 @AutoConfiguration(before = MessageSourceAutoConfiguration.class)
 @EnableConfigurationProperties(MessageSourceProperties.class)
 public class SharedMessageAutoConfiguration {
+  @Bean("problemDetailGenerator")
+  @ConditionalOnMissingBean(name = "problemDetailGenerator", value = ProblemDetailGenerator.class)
+  public ProblemDetailGenerator problemDetailGenerator(
+      MessageSource messageSource, @Value("${spring.mvc.problemdetails.base-url}") String baseUrl) {
+    return new ProblemDetailGenerator(messageSource, baseUrl);
+  }
 
   @Bean(name = "messageSource")
   @ConditionalOnMissingBean(name = "messageSource", value = MessageSource.class)
@@ -30,6 +38,9 @@ public class SharedMessageAutoConfiguration {
     basenames.add("shared-messages");
     source.setBasenames(basenames.toArray(new String[0]));
 
+    System.out.println("properties.getEncoding().name() = " + properties.getEncoding().name());
+    System.out.println(
+        "properties.isFallbackToSystemLocale() = " + properties.isFallbackToSystemLocale());
     source.setDefaultEncoding(properties.getEncoding().name());
     source.setFallbackToSystemLocale(properties.isFallbackToSystemLocale());
     source.setUseCodeAsDefaultMessage(properties.isUseCodeAsDefaultMessage());
