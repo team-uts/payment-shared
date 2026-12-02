@@ -29,6 +29,10 @@ public class SharedMessageAutoConfiguration {
     return new ProblemDetailGenerator(messageSource, baseUrl);
   }
 
+  /**
+   * To inject the shared-messages.properties into the MessageSource.<br>
+   * Each project can add its own messages by using default {@code messages_{lang}.properties} file.
+   */
   @Bean(name = "messageSource")
   @ConditionalOnMissingBean(name = "messageSource", value = MessageSource.class)
   public MessageSource messageSource(MessageSourceProperties properties) {
@@ -38,9 +42,6 @@ public class SharedMessageAutoConfiguration {
     basenames.add("shared-messages");
     source.setBasenames(basenames.toArray(new String[0]));
 
-    System.out.println("properties.getEncoding().name() = " + properties.getEncoding().name());
-    System.out.println(
-        "properties.isFallbackToSystemLocale() = " + properties.isFallbackToSystemLocale());
     source.setDefaultEncoding(properties.getEncoding().name());
     source.setFallbackToSystemLocale(properties.isFallbackToSystemLocale());
     source.setUseCodeAsDefaultMessage(properties.isUseCodeAsDefaultMessage());
