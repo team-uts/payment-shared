@@ -1,17 +1,26 @@
 package dev.teamuts.shared.http.response;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import lombok.AccessLevel;
-import lombok.AllArgsConstructor;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Getter;
 
 @Getter
-@AllArgsConstructor(access = AccessLevel.PRIVATE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ApiCommonResponse<T> {
   private final ApiResultType result;
   private final T data;
   private final ErrorResponse error;
+
+  @JsonCreator
+  private ApiCommonResponse(
+      @JsonProperty("result") ApiResultType result,
+      @JsonProperty("data") T data,
+      @JsonProperty("error") ErrorResponse error) {
+    this.result = result;
+    this.data = data;
+    this.error = error;
+  }
 
   public static <T> ApiCommonResponse<T> success(T data) {
     return new ApiCommonResponse<>(ApiResultType.SUCCESS, data, null);
