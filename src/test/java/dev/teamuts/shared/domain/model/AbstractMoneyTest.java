@@ -36,13 +36,15 @@ class AbstractMoneyTest {
   }
 
   @Test
-  void comparisonsAndArithmeticRejectDifferentNegativeAllowances() {
+  void comparisonsAndArithmeticAcceptDifferentNegativeAllowancesForSameCurrency() {
     TestMoney money = new TestMoney(BigDecimal.TEN, Currency.AUD, false);
     TestMoney other = new TestMoney(BigDecimal.TEN, Currency.AUD, true);
 
-    assertThrows(IllegalStateException.class, () -> money.isEqual(other));
-    assertThrows(IllegalStateException.class, () -> money.plus(other));
-    assertThrows(IllegalStateException.class, () -> money.minus(other));
+    assertThat(money.isEqual(other)).isTrue();
+    assertThat(other.isEqual(money)).isTrue();
+    assertThat(money.isNotEqual(other)).isFalse();
+    assertThat(money.plus(other).getValue()).isEqualByComparingTo("20.00");
+    assertThat(money.minus(other).getValue()).isEqualByComparingTo("0.00");
   }
 
   @Test

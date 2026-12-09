@@ -16,6 +16,10 @@ public class Money extends AbstractMoney<Money> {
     return of(BigDecimal.ZERO, currency);
   }
 
+  public static Money fromPoint(Point point) {
+    return of(point.getValue(), point.getCurrency(), point.allowsNegative);
+  }
+
   public static Money of(BigDecimal value, Currency currency) {
     return of(value, currency, false);
   }

@@ -47,11 +47,5 @@ public abstract class AbstractMoney<T extends AbstractMoney<T>>
           "Currency must be the same for comparison. This: %s, Other: %s"
               .formatted(this.currency, otherMoney.currency));
     }
-
-    if (this.allowsNegative != otherMoney.allowsNegative) {
-      throw new IllegalStateException(
-          "Negative allowance must be the same for comparison. This: %s, Other: %s"
-              .formatted(this.allowsNegative, otherMoney.allowsNegative));
-    }
   }
 }
