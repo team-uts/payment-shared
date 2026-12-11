@@ -22,6 +22,22 @@ class PointTest {
     assertThat(point.isAllowsNegative()).isTrue();
   }
 
+  @ParameterizedTest
+  @CsvSource({"-0.01, true", "0.00, false", "0.000, false", "0.01, false"})
+  void isLessThanZero(String input, boolean expected) {
+    Point point = Point.of(new BigDecimal(input), Currency.AUD);
+
+    assertThat(point.isLessThanZero()).isEqualTo(expected);
+  }
+
+  @ParameterizedTest
+  @CsvSource({"-0.01, true", "0.00, true", "0.000, true", "0.01, false"})
+  void isLessThanOrEqualToZero(String input, boolean expected) {
+    Point point = Point.of(new BigDecimal(input), Currency.AUD);
+
+    assertThat(point.isLessThanOrEqualToZero()).isEqualTo(expected);
+  }
+
   @Test
   void rejectsValuesThatRequireRounding() {
     assertThrows(ArithmeticException.class, () -> new Point(new BigDecimal("1.001"), Currency.AUD));

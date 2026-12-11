@@ -1,6 +1,7 @@
 package dev.teamuts.shared.domain.model;
 
 import dev.teamuts.shared.domain.constant.Currency;
+import dev.teamuts.shared.utils.BigDecimalUtils;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import lombok.EqualsAndHashCode;
@@ -28,6 +29,16 @@ public class Point extends AbstractMoney<Point> {
    */
   public static Point of(BigDecimal value, Currency currency) {
     return new Point(value.setScale(currency.getScale(), RoundingMode.HALF_UP), currency);
+  }
+
+  public boolean isLessThanZero() {
+    return BigDecimalUtils.isLessThan(
+        this.value, BigDecimal.ZERO.setScale(scale, RoundingMode.UNNECESSARY));
+  }
+
+  public boolean isLessThanOrEqualToZero() {
+    return BigDecimalUtils.isLessThanOrEqualTo(
+        this.value, BigDecimal.ZERO.setScale(scale, RoundingMode.UNNECESSARY));
   }
 
   @Override
