@@ -30,6 +30,10 @@ public abstract class AbstractComparableAmount<T extends AbstractComparableAmoun
         this.value, BigDecimal.ZERO.setScale(scale, RoundingMode.UNNECESSARY));
   }
 
+  public boolean isGreaterThanOrEqualToZero() {
+    return isGreaterThanZero() || isZero();
+  }
+
   public boolean isEqual(T other) {
     requireCondition(other);
     return BigDecimalUtils.isEqual(this.value, other.value);
