@@ -29,4 +29,8 @@ public class ApiCommonResponse<T> {
   public static <T> ApiCommonResponse<T> failure(ErrorResponse errorResponse) {
     return new ApiCommonResponse<>(ApiResultType.FAILURE, null, errorResponse);
   }
+
+  public boolean is2xxFailure() {
+    return this.result == ApiResultType.FAILURE && this.error != null;
+  }
 }
