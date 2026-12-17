@@ -35,4 +35,8 @@ public abstract class BaseCollection<E> {
   public void forEach(Consumer<E> action) {
     elements.forEach(action);
   }
+
+  public List<E> filterBy(Function<E, Boolean> predicate) {
+    return elements.stream().filter(predicate::apply).toList();
+  }
 }
