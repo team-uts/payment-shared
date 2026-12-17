@@ -1,0 +1,122 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "dev.teamuts.shared",
+    "module": "payment-shared",
+    "version": "0.9.11",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.6.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "payment-shared-0.9.11.jar",
+          "url": "payment-shared-0.9.11.jar",
+          "size": 88001,
+          "sha512": "4bc5fdb71ab78e65199828d71b7060abaa87ab450b33af91c896b1560aac4f5800144e438350eb448ce7cc6212b0cfef5f2b59416324dc7cd7608a9783569ab1",
+          "sha256": "8839ba40b29c32e4cb981cdf2094147214f1d9b83ae31631224cb61507cecf5a",
+          "sha1": "9e7585f40d69df894cfe3de3bda57ef1d4544189",
+          "md5": "d87ff6b7a53d1f53e08c0797adf8777c"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.3.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "payment-shared-0.9.11.jar",
+          "url": "payment-shared-0.9.11.jar",
+          "size": 88001,
+          "sha512": "4bc5fdb71ab78e65199828d71b7060abaa87ab450b33af91c896b1560aac4f5800144e438350eb448ce7cc6212b0cfef5f2b59416324dc7cd7608a9783569ab1",
+          "sha256": "8839ba40b29c32e4cb981cdf2094147214f1d9b83ae31631224cb61507cecf5a",
+          "sha1": "9e7585f40d69df894cfe3de3bda57ef1d4544189",
+          "md5": "d87ff6b7a53d1f53e08c0797adf8777c"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "payment-shared-0.9.11-sources.jar",
+          "url": "payment-shared-0.9.11-sources.jar",
+          "size": 43115,
+          "sha512": "42d18b0ac50f64ef57189b9c27e111ad8830782261e86424111eff6ae5b5085eee7ebafb697bf302691648d01204766ab8d26f40381096bbc72fef47c63fe20d",
+          "sha256": "a232b4dc300a479c154ff88188f04ee9ba54791b9bcb0c2e65ddb5728b34cf77",
+          "sha1": "ce9a815b7553e469b3c0f35a7fd32c4651553b38",
+          "md5": "fbfcf4be25a3466e032e8c84a1128773"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "payment-shared-0.9.11-javadoc.jar",
+          "url": "payment-shared-0.9.11-javadoc.jar",
+          "size": 358677,
+          "sha512": "d2f7fbe78c451f8414c44e44d30d57d5b950fd8f85f07c71c13d03fe3034e58796b502f3ae2fcf8abcca13eceab7306a0d1775b7aa6cac4cd54d1c64bfed9e87",
+          "sha256": "78baa6cc26f0593953b0a729f2252c0a5ec7a29f2dc6ce5eae71794b1ed733cf",
+          "sha1": "e89b4a17295d86dccdb85215d39504ed88d452d8",
+          "md5": "cbf95d168072faf5ed254b2bb2bdfcaa"
+        }
+      ]
+    }
+  ]
+}
