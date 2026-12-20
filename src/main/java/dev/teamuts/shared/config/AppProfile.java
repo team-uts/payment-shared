@@ -9,6 +9,7 @@ public class AppProfile implements EnvironmentAware {
 
   public static final String LOCAL = "local";
   public static final String ALPHA = "alpha";
+  public static final String BATCH = "batch";
 
   @Override
   public void setEnvironment(Environment environment) {
@@ -24,6 +25,10 @@ public class AppProfile implements EnvironmentAware {
 
   public boolean isAlpha() {
     return hasProfile(ALPHA);
+  }
+
+  public boolean isBatch() {
+    return hasProfile(BATCH);
   }
 
   private boolean hasProfile(String profile) {
