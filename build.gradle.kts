@@ -48,6 +48,7 @@ dependencies {
   compileOnly(libs.spring.web)
   compileOnly(libs.spring.tx)
   compileOnly(libs.spring.orm)
+  compileOnly(libs.spring.batch.core)
   compileOnly(libs.jakarta.servlet.api)
   compileOnly(libs.slf4j.api)
   compileOnly(libs.aspectj.weaver)
