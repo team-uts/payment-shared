@@ -10,6 +10,7 @@ import java.util.Properties;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration;
 import org.springframework.boot.autoconfigure.context.MessageSourceProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -23,6 +24,7 @@ import org.springframework.core.io.support.PropertiesLoaderUtils;
 @EnableConfigurationProperties(MessageSourceProperties.class)
 public class SharedMessageAutoConfiguration {
   @Bean("problemDetailGenerator")
+  @ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
   @ConditionalOnMissingBean(name = "problemDetailGenerator", value = ProblemDetailGenerator.class)
   public ProblemDetailGenerator problemDetailGenerator(
       MessageSource messageSource, @Value("${spring.mvc.problemdetails.base-url}") String baseUrl) {
