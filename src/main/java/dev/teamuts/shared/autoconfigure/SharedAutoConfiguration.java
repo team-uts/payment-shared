@@ -1,8 +1,10 @@
 package dev.teamuts.shared.autoconfigure;
 
+import dev.teamuts.shared.batch.UniqueRunIdIncrementer;
 import dev.teamuts.shared.config.AppProfile;
 import dev.teamuts.shared.data.lock.EntityLockChecker;
 import jakarta.persistence.EntityManagerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -24,5 +26,12 @@ public class SharedAutoConfiguration {
   public EntityLockChecker entityLockChecker(EntityManagerFactory entityManagerFactory) {
     return new EntityLockChecker(
         SharedEntityManagerCreator.createSharedEntityManager(entityManagerFactory));
+  }
+
+  @Bean
+  @ConditionalOnMissingBean(UniqueRunIdIncrementer.class)
+  public UniqueRunIdIncrementer uniqueRunIdIncrementer(
+      @Value("${spring.batch.param-prefix:default}") String paramPrefix) {
+    return new UniqueRunIdIncrementer(paramPrefix);
   }
 }
