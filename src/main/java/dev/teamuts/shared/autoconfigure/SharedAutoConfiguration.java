@@ -1,5 +1,6 @@
 package dev.teamuts.shared.autoconfigure;
 
+import dev.teamuts.shared.batch.UniqueJobParamsConverter;
 import dev.teamuts.shared.batch.UniqueRunIdIncrementer;
 import dev.teamuts.shared.config.AppProfile;
 import dev.teamuts.shared.data.lock.EntityLockChecker;
@@ -29,9 +30,9 @@ public class SharedAutoConfiguration {
   }
 
   @Bean
-  @ConditionalOnMissingBean(UniqueRunIdIncrementer.class)
-  public UniqueRunIdIncrementer uniqueRunIdIncrementer(
+  @ConditionalOnMissingBean(UniqueJobParamsConverter.class)
+  public UniqueJobParamsConverter uniqueJobParamsConverter(
       @Value("${spring.batch.param-prefix:default}") String paramPrefix) {
-    return new UniqueRunIdIncrementer(paramPrefix);
+    return new UniqueJobParamsConverter(new UniqueRunIdIncrementer(paramPrefix));
   }
 }

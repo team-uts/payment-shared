@@ -6,10 +6,8 @@ import org.jspecify.annotations.NullMarked;
 import org.springframework.batch.core.converter.DefaultJobParametersConverter;
 import org.springframework.batch.core.job.parameters.JobParameters;
 import org.springframework.batch.core.job.parameters.JobParametersBuilder;
-import org.springframework.stereotype.Component;
 
 @NullMarked
-@Component
 @RequiredArgsConstructor
 public class UniqueJobParamsConverter extends DefaultJobParametersConverter {
 
