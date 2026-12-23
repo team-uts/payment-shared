@@ -11,11 +11,11 @@ import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.batch.core.job.parameters.JobParameter;
 
-class BatchUniqueParamUtilTest {
+class BatchUniqueParamsBuilderTest {
   @Test
   void generatesUniquePrefixedDefaults() {
-    var first = BatchUniqueParamUtil.toJobParameters("test");
-    var second = BatchUniqueParamUtil.toJobParameters("test");
+    var first = BatchUniqueParamsBuilder.toJobParameters("test");
+    var second = BatchUniqueParamsBuilder.toJobParameters("test");
 
     assertThat(first.getIdentifyingParameters()).hasSize(2);
     assertThat(UUID.fromString(first.getString("test::run.id")))
@@ -29,7 +29,7 @@ class BatchUniqueParamUtilTest {
     var date = new Date(1234);
     var day = LocalDate.of(2026, 1, 1);
     var parameters =
-        BatchUniqueParamUtil.toJobParameters(
+        BatchUniqueParamsBuilder.toJobParameters(
             "test",
             Map.of(
                 "date",
@@ -57,7 +57,7 @@ class BatchUniqueParamUtilTest {
   void overridesDefaultsUsingMapKeyAndPreservesIdentifyingFlag() {
     var parameter = new JobParameter<>("original", 42L, Long.class, false);
     var parameters =
-        BatchUniqueParamUtil.toJobParameters(
+        BatchUniqueParamsBuilder.toJobParameters(
             "test", Map.of("test::run.id", parameter, "test::time", "fixed"));
 
     assertThat(parameters.parameters()).hasSize(2);

@@ -16,6 +16,6 @@ public class UniqueRunIdIncrementer extends RunIdIncrementer {
   public JobParameters getNext(JobParameters parameters) {
     log.info("prior parameters >>> {}", parameters);
 
-    return BatchUniqueParamUtil.toJobParameters(keyPrefix);
+    return BatchUniqueParamsBuilder.toJobParameters(keyPrefix);
   }
 }

@@ -10,7 +10,7 @@ import org.springframework.batch.core.job.parameters.JobParameter;
 import org.springframework.batch.core.job.parameters.JobParameters;
 import org.springframework.batch.core.job.parameters.JobParametersBuilder;
 
-public final class BatchUniqueParamUtil {
+public final class BatchUniqueParamsBuilder {
   public static JobParameters toJobParameters(String defaultKeyPrefix) {
     return toJobParameters(defaultKeyPrefix, Map.of());
   }
